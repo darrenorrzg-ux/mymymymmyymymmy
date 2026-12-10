@@ -1,39 +1,26 @@
 // api/create.js
 export default async function handler(req, res) {
-  // CORS (para testes locais)
+  // CORS
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-api-key');
 
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
-  }
+  if (req.method === 'OPTIONS') return res.status(200).end();
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Método não permitido' });
 
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Método não permitido' });
-  }
-
-  const SMOKE_API_KEY = process.env.SMOKE_API_KEY || 'smoke_live_f6dbc9b00c4d281ac0b1d86c172a63e22420800a2d52d2a2776c39832e4f6633';
+  // AQUI ESTÁ A CORREÇÃO: Ele usa a variável da Vercel, mas se não achar, usa a chave fixa
+  const SMOKE_API_KEY = process.env.SMOKEPAY_API_KEY || process.env.SMOKE_API_KEY || 'smoke_live_f6dbc9b00c4d281ac0b1d86c172a63e22420800a2d52d2a2776c39832e4f6633';
+  
   const SMOKE_BASE_URL = 'https://smokepay.com.br';
 
   try {
-    const {
-      amount,
-      description,
-      customer,
-      product,
-      external_id,
-      webhook_url
-    } = req.body;
+    const { amount, description, external_id, webhook_url } = req.body;
 
     if (!amount || !description) {
-      return res.status(400).json({ error: 'Campos obrigatórios: amount e description' });
+      return res.status(400).json({ success: false, error: 'Campos obrigatórios: amount e description' });
     }
 
-    // external_id obrigatório para idempotência (gera se não vier)
     const externalId = external_id || `pedido-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-
-    // webhook_url opcional, mas recomendado
     const webhookUrl = webhook_url || process.env.WEBHOOK_URL || '';
 
     const payload = {
@@ -62,14 +49,13 @@ export default async function handler(req, res) {
       });
     }
 
-    // Retorna no formato que o front espera
-    // Adapte conforme a resposta real do SmokePay (a doc não detalha o schema exato)
+    // Repassa a resposta do SmokePay de forma genérica para o frontend não ter erro
     return res.status(200).json({
       success: true,
       transaction: {
         id: data.id || data.transaction_id || externalId,
         external_id: externalId,
-        pix_copia_cola: data.pix_code || data.pix_copia_cola || data.copy_paste || data.qrcode || '',
+        pix_copia_cola: data.pix_code || data.pix_copia_cola || data.copy_paste || data.qrcode || data.emv || '',
         qr_code_base64: data.qr_code_base64 || data.qrcode_base64 || '',
         status: data.status || 'PENDING',
         ...data
