@@ -1,0 +1,11 @@
+{
+  "name": "pammela-lorrany-smokepay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Página Pamela Lorrany com checkout PIX SmokePay",
+  "scripts": {
+    "start": "serve ."
+  },
+  "dependencies": {},
+  "type": "module"
+}
