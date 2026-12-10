@@ -9,7 +9,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Método não permitido' });
 
   // AQUI ESTÁ A CORREÇÃO: Ele usa a variável da Vercel, mas se não achar, usa a chave fixa
-  const SMOKE_API_KEY = process.env.SMOKEPAY_API_KEY || process.env.SMOKE_API_KEY || 'smoke_live_f6dbc9b00c4d281ac0b1d86c172a63e22420800a2d52d2a2776c39832e4f6633';
+  const SMOKE_API_KEY = process.env.SMOKEPAY_API_KEY || process.env.SMOKE_API_KEY || 'smoke_live_2f1651436567e8255a4d0c412884fa256b6c0c27ca384334d67d8ac5dff3cf22';
   
   const SMOKE_BASE_URL = 'https://smokepay.com.br';
 
