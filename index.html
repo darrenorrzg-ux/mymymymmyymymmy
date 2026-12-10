@@ -517,7 +517,7 @@
       <!-- LOADING -->
       <div id="modalLoading" class="hidden flex flex-col items-center justify-center py-10">
         <div class="w-10 h-10 border-3 border-[#ff5722] border-t-transparent rounded-full animate-spin mb-3"></div>
-        <p class="text-xs text-gray-600 font-medium">Gerando seu QR Code PIX Atenas Pay...</p>
+        <p class="text-xs text-gray-600 font-medium">Gerando seu QR Code PIX SmokePay...</p>
       </div>
 
       <!-- ETAPA 2: EXIBIÇÃO DO PIX -->
@@ -609,10 +609,11 @@
   </div>
 
   <script>
-    // ========== CONFIGURAÇÕES ==========
+    // ========== CONFIGURAÇÕES SMOKEPAY ==========
+    const SMOKE_API_KEY = 'smoke_live_f6dbc9b00c4d281ac0b1d86c172a63e22420800a2d52d2a2776c39832e4f6633';
     const SUPPORT_WHATSAPP = 'http://wa.me/+5561984540280';
     const SUPPORT_NUMBER = '+55 61 98454-0280';
-    // ====================================
+    // ============================================
 
     let deliveryMethod = 'link';
     let currentPlan = {
@@ -625,7 +626,6 @@
     let pollingTimer = null;
     let countdownTimer = null;
     let isFirstPixCycle = true;
-    const ATENAS_KEY = 'atenaspay_live_67f2106db3bbffd75b7274c97b7c8b2df04ac8ad8068059041559be4b0cd03cc';
 
     function generateValidCPF() {
       const rnd = n => Math.round(Math.random() * n);
@@ -790,11 +790,12 @@
 
       const randomName = randomNames[Math.floor(Math.random() * randomNames.length)];
       const randomCpf = generateValidCPF();
+      const externalId = `pamela-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
       if (window.location.protocol === 'file:') {
         loading.classList.add('hidden');
         showModalError(
-          'Você abriu a página diretamente pelo arquivo no Windows (file://). As funções da Atenas Pay rodam na Vercel (servidor). Suba o projeto para a Vercel para emitir a cobrança oficial.'
+          'Você abriu a página diretamente pelo arquivo no Windows (file://). As funções da SmokePay rodam na Vercel (servidor). Suba o projeto para a Vercel para emitir a cobrança oficial.'
         );
         return;
       }
@@ -804,11 +805,13 @@
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'x-api-key': ATENAS_KEY
+            'x-api-key': SMOKE_API_KEY
           },
           body: JSON.stringify({
             amount: currentPlan.amount,
             description: `Assinatura Pamela Lorrany - ${currentPlan.label}`,
+            external_id: externalId,
+            webhook_url: `${window.location.origin}/api/webhook`,
             customer: {
               name: randomName,
               email: email || 'link@entrega.com',
@@ -830,22 +833,22 @@
         }
 
         if (!res.ok || !data.success) {
-          const errDetail = data.error || (data.details && (data.details.error || data.details.message)) || 'Falha ao gerar cobrança no gateway Atenas Pay';
+          const errDetail = data.error || (data.details && (data.details.error || data.details.message)) || 'Falha ao gerar cobrança no gateway SmokePay';
           showModalError(errDetail, data);
           return;
         }
 
         const tx = data.transaction || data;
-        const code = tx.pix_copia_cola || tx.copy_paste || data.pix_copia_cola || data.pixCode;
+        const code = tx.pix_copia_cola || tx.copy_paste || data.pix_copia_cola || data.pixCode || tx.pix_code || tx.pixCode || tx.pix_copia_e_cola || '';
 
         if (code) {
           showPixResult({
             pixCode: code,
-            qr_code_base64: tx.qr_code_base64 || data.qr_code_base64,
-            identifier: tx.id || tx.txid || tx.external_id || data.id || data.identifier
+            qr_code_base64: tx.qr_code_base64 || data.qr_code_base64 || tx.qrcode_base64 || tx.qrCodeBase64,
+            identifier: tx.id || tx.txid || tx.external_id || data.id || data.identifier || externalId
           });
         } else {
-          showModalError('O gateway Atenas Pay não retornou o código PIX na resposta.', data);
+          showModalError('O gateway SmokePay não retornou o código PIX na resposta.', data);
         }
       } catch (err) {
         console.error('Erro ao gerar PIX:', err);
@@ -881,7 +884,7 @@
       loading.classList.add('hidden');
       stepPix.classList.remove('hidden');
 
-      currentPixCode = data.pix_copy_paste || data.copy_paste || data.qr_code_text || data.pixCode || '';
+      currentPixCode = data.pixCode || data.pix_copy_paste || data.copy_paste || data.qr_code_text || '';
       currentIdentifier = data.identifier || data.transaction_id || data.id || '';
 
       const qrImg = document.getElementById('qrImg');
@@ -945,18 +948,18 @@
       pollingTimer = setInterval(async () => {
         try {
           let res = await fetch(`/api/pix/status/${encodeURIComponent(id)}`, {
-            headers: { 'x-api-key': ATENAS_KEY }
+            headers: { 'x-api-key': SMOKE_API_KEY }
           });
           if (!res.ok) {
             res = await fetch(`/api/pix/status?id=${encodeURIComponent(id)}`, {
-              headers: { 'x-api-key': ATENAS_KEY }
+              headers: { 'x-api-key': SMOKE_API_KEY }
             });
           }
           if (res.ok) {
             const data = await res.json();
             const tx = data.transaction || data;
             const status = (tx.status || data.status || '').toUpperCase();
-            if (status === 'PAID' || status === 'COMPLETED' || status === 'CONFIRMED' || tx.paid_at || data.paid_at) {
+            if (status === 'PAID' || status === 'COMPLETED' || status === 'CONFIRMED' || status === 'APPROVED' || tx.paid_at || data.paid_at) {
               clearInterval(pollingTimer);
               clearInterval(countdownTimer);
               handlePaymentApproved();
