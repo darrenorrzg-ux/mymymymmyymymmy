@@ -145,7 +145,6 @@
               </div>
             </button>
 
-            <!-- 10 MIL VÍDEOS COM DESCONTO (RISCANDO 97,00) -->
             <button onclick="handleSelectPlan('10 mil vídeos', 'R$ 44,99', 44.99)" class="flex w-full items-center justify-between rounded-full bg-plan-gradient px-5 py-3 font-extrabold shadow-sm active:scale-[0.99] transition">
               <div class="text-left">
                 <span class="text-sm sm:text-base font-extrabold text-[#261c18] block leading-tight">10 mil vídeos</span>
@@ -157,7 +156,6 @@
               </div>
             </button>
 
-            <!-- GRUPO COMPLETO COM DESCONTO (RISCANDO 119,90) -->
             <button onclick="handleSelectPlan('Grupo Completo Telegram (30 mil vídeos)', 'R$ 89,90', 89.90)" class="flex w-full items-center justify-between rounded-full bg-plan-gradient px-5 py-3 font-extrabold shadow-sm active:scale-[0.99] transition">
               <div class="text-left">
                 <span class="text-sm sm:text-base font-extrabold text-[#261c18] block leading-tight">Grupo Completo Telegram</span>
@@ -462,53 +460,29 @@
           <p id="emailPlanSubtitle" class="text-xs text-[#ff5722] font-extrabold mt-0.5">Assinatura Pacote inicial (1.000 vídeos) — R$ 29,90</p>
         </div>
 
-        <!-- SELETOR: COMO VOCÊ QUER RECEBER? -->
         <div class="mb-4">
           <p class="text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Como você quer receber?</p>
           <div class="grid grid-cols-2 gap-2">
-            <button 
-              type="button"
-              id="btnReceberLink"
-              onclick="setDeliveryMethod('link')"
-              class="flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-[#ff5722] bg-orange-50 px-3 py-3 text-xs font-extrabold text-[#ff5722] transition"
-            >
+            <button type="button" id="btnReceberLink" onclick="setDeliveryMethod('link')" class="flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-[#ff5722] bg-orange-50 px-3 py-3 text-xs font-extrabold text-[#ff5722] transition">
               <i data-lucide="link" class="w-5 h-5"></i>
               Via Link
             </button>
-            <button 
-              type="button"
-              id="btnReceberEmail"
-              onclick="setDeliveryMethod('email')"
-              class="flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-gray-300 bg-white px-3 py-3 text-xs font-extrabold text-gray-500 transition hover:border-gray-400"
-            >
+            <button type="button" id="btnReceberEmail" onclick="setDeliveryMethod('email')" class="flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-gray-300 bg-white px-3 py-3 text-xs font-extrabold text-gray-500 transition hover:border-gray-400">
               <i data-lucide="mail" class="w-5 h-5"></i>
               Via E-mail
             </button>
           </div>
         </div>
 
-        <!-- FORMULÁRIO DE EMAIL (só aparece se escolher "Via E-mail") -->
         <div id="emailInputWrapper" class="hidden mb-4">
           <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
             Informe seu Gmail ou e-mail para a entrega:
           </label>
-          <input 
-            type="email" 
-            id="userEmailInput" 
-            placeholder="exemplo@gmail.com" 
-            class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#ff5722] focus:bg-white transition"
-          />
-          <p class="text-[11px] text-gray-500 mt-1.5">
-            O link e acesso exclusivo serão vinculados ao seu e-mail.
-          </p>
+          <input type="email" id="userEmailInput" placeholder="exemplo@gmail.com" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#ff5722] focus:bg-white transition" />
+          <p class="text-[11px] text-gray-500 mt-1.5">O link e acesso exclusivo serão vinculados ao seu e-mail.</p>
         </div>
 
-        <button 
-          type="button"
-          id="btnSubmitEmail" 
-          onclick="submitEmailAndGeneratePix(event)" 
-          class="flex w-full items-center justify-center gap-2 rounded-full bg-plan-gradient px-5 py-3.5 font-extrabold text-[#261c18] text-sm shadow-md active:scale-95 transition"
-        >
+        <button type="button" id="btnSubmitEmail" onclick="submitEmailAndGeneratePix(event)" class="flex w-full items-center justify-center gap-2 rounded-full bg-plan-gradient px-5 py-3.5 font-extrabold text-[#261c18] text-sm shadow-md active:scale-95 transition">
           <span>Gerar PIX Imediato</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
@@ -554,12 +528,8 @@
         </div>
       </div>
 
-      <!-- ETAPA 3: SUCESSO / APROVADO (PRIMEIRA VEZ) -> MENSAGEM DE ERRO -->
-      <div id="modalSuccess" class="hidden flex flex-col items-center text-center py-8">
-        <!-- Este bloco será substituído pelo erro na primeira confirmação -->
-      </div>
+      <div id="modalSuccess" class="hidden flex flex-col items-center text-center py-8"></div>
 
-      <!-- ETAPA 4: ERRO NO PRIMEIRO PIX (pede para gerar novamente) -->
       <div id="modalErrorFirstPix" class="hidden flex flex-col items-center text-center py-6 space-y-3">
         <div class="w-14 h-14 rounded-full bg-rose-50 border-2 border-rose-500 text-rose-500 flex items-center justify-center mb-1">
           <i data-lucide="alert-triangle" class="w-7 h-7"></i>
@@ -574,7 +544,6 @@
         </button>
       </div>
 
-      <!-- ETAPA 5: SUCESSO APÓS O SEGUNDO PIX (envia para o WhatsApp do suporte) -->
       <div id="modalFinalSupport" class="hidden flex flex-col items-center text-center py-6 space-y-3">
         <div class="w-16 h-16 rounded-full bg-emerald-50 border-2 border-emerald-500 text-emerald-600 flex items-center justify-center mb-3">
           <i data-lucide="check" class="w-8 h-8"></i>
@@ -583,23 +552,14 @@
         <p class="text-xs text-gray-600 mb-3 leading-relaxed">
           Para liberar o seu acesso, envie o comprovante do pagamento para o nosso suporte no WhatsApp:
         </p>
-
-        <!-- NÚMERO DO SUPORTE -->
         <div class="w-full bg-gray-50 border border-gray-200 rounded-xl p-4 mb-2">
           <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Suporte WhatsApp</p>
           <p class="text-lg font-black text-gray-950">+55 61 98454-0280</p>
         </div>
-
-        <!-- BOTÃO DO WHATSAPP -->
-        <a 
-          href="http://wa.me/+5561984540280" 
-          target="_blank"
-          class="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 font-extrabold text-white text-sm shadow-md hover:bg-[#1ebe5a] active:scale-95 transition"
-        >
+        <a href="http://wa.me/+5561984540280" target="_blank" class="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 font-extrabold text-white text-sm shadow-md hover:bg-[#1ebe5a] active:scale-95 transition">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           Enviar comprovante no WhatsApp
         </a>
-
         <button onclick="window.location.reload()" class="mt-1 flex w-full items-center justify-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-3 text-xs font-bold text-gray-600 shadow-sm">
           Voltar ao site
         </button>
@@ -609,18 +569,10 @@
   </div>
 
   <script>
-    // ========== CONFIGURAÇÕES SMOKEPAY ==========
     const SMOKE_API_KEY = 'smoke_live_f6dbc9b00c4d281ac0b1d86c172a63e22420800a2d52d2a2776c39832e4f6633';
-    const SUPPORT_WHATSAPP = 'http://wa.me/+5561984540280';
-    const SUPPORT_NUMBER = '+55 61 98454-0280';
-    // ============================================
 
     let deliveryMethod = 'link';
-    let currentPlan = {
-      label: 'Pacote inicial (1.000 vídeos)',
-      priceFormatted: 'R$ 29,90',
-      amount: 29.90
-    };
+    let currentPlan = { label: 'Pacote inicial (1.000 vídeos)', priceFormatted: 'R$ 29,90', amount: 29.90 };
     let currentPixCode = '';
     let currentIdentifier = '';
     let pollingTimer = null;
@@ -640,11 +592,7 @@
       return `${n.join('')}${d1}${d2}`;
     }
 
-    const randomNames = [
-      'Lucas Silva', 'Mateus Oliveira', 'Gabriel Santos', 'Felipe Costa',
-      'Rodrigo Souza', 'Bruno Ferreira', 'Thiago Almeida', 'Rafael Pereira',
-      'Eduardo Lima', 'André Ribeiro', 'Guilherme Carvalho', 'Marcelo Gomes'
-    ];
+    const randomNames = ['Lucas Silva', 'Mateus Oliveira', 'Gabriel Santos', 'Felipe Costa', 'Rodrigo Souza', 'Bruno Ferreira', 'Thiago Almeida', 'Rafael Pereira', 'Eduardo Lima', 'André Ribeiro', 'Guilherme Carvalho', 'Marcelo Gomes'];
 
     document.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
@@ -657,7 +605,6 @@
       const btnLink = document.getElementById('btnReceberLink');
       const btnEmail = document.getElementById('btnReceberEmail');
       const emailWrapper = document.getElementById('emailInputWrapper');
-
       if (method === 'link') {
         btnLink.className = 'flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-[#ff5722] bg-orange-50 px-3 py-3 text-xs font-extrabold text-[#ff5722] transition';
         btnEmail.className = 'flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-gray-300 bg-white px-3 py-3 text-xs font-extrabold text-gray-500 transition hover:border-gray-400';
@@ -676,24 +623,21 @@
       const mBtn = document.getElementById('tabMidiasBtn');
       const pFeed = document.getElementById('feedPosts');
       const mGrid = document.getElementById('gridMidias');
-
       if (tab === 'posts') {
         pBtn.className = 'flex flex-1 items-center justify-center gap-2 py-3.5 transition border-b-2 border-[#ff5722] text-[#ff5722]';
         mBtn.className = 'flex flex-1 items-center justify-center gap-2 py-3.5 transition border-b-2 border-transparent text-gray-500 hover:text-gray-900';
-        pFeed.classList.remove('hidden');
-        mGrid.classList.add('hidden');
+        pFeed.classList.remove('hidden'); mGrid.classList.add('hidden');
       } else {
         mBtn.className = 'flex flex-1 items-center justify-center gap-2 py-3.5 transition border-b-2 border-[#ff5722] text-[#ff5722]';
         pBtn.className = 'flex flex-1 items-center justify-center gap-2 py-3.5 transition border-b-2 border-transparent text-gray-500 hover:text-gray-900';
-        mGrid.classList.remove('hidden');
-        pFeed.classList.add('hidden');
+        mGrid.classList.remove('hidden'); pFeed.classList.add('hidden');
       }
       lucide.createIcons();
     }
 
     function renderMidiasGrid() {
       const container = document.getElementById('midiasList');
-      container.innerHTML = midiaUrls.map((url, i) => `
+      container.innerHTML = midiaUrls.map((url) => `
         <button type="button" onclick="handleSelectPlan('Pacote inicial (1.000 vídeos)', 'R$ 29,90', 29.90)" class="group relative aspect-square overflow-hidden bg-gray-100 rounded-lg">
           <img src="${url}" class="h-full w-full scale-110 object-cover filter blur-[6px] transition group-hover:scale-105" />
           <span class="absolute inset-0 flex items-center justify-center bg-black/40 text-white">
@@ -701,61 +645,37 @@
           </span>
         </button>
       `).join('');
+      lucide.createIcons();
     }
 
     function toggleLike(btn, base) {
       const span = btn.querySelector('.like-count');
-      const icon = btn.querySelector('svg');
       const isLiked = btn.classList.contains('text-rose-500');
-      if (isLiked) {
-        btn.classList.remove('text-rose-500');
-        span.innerText = base;
-      } else {
-        btn.classList.add('text-rose-500');
-        span.innerText = base + 1;
-      }
+      if (isLiked) { btn.classList.remove('text-rose-500'); span.innerText = base; }
+      else { btn.classList.add('text-rose-500'); span.innerText = base + 1; }
     }
 
-    function toggleComments(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.toggle('hidden');
-    }
+    function toggleComments(id) { const el = document.getElementById(id); if (el) el.classList.toggle('hidden'); }
 
     function toggleMoreComments(btn, parentId) {
       const parent = document.getElementById(parentId);
       const extra = parent.querySelector('.extra-comments');
-      if (extra.classList.contains('hidden')) {
-        extra.classList.remove('hidden');
-        btn.innerText = 'Ocultar comentários';
-      } else {
-        extra.classList.add('hidden');
-        btn.innerText = 'Ver todos os comentários';
-      }
+      if (extra.classList.contains('hidden')) { extra.classList.remove('hidden'); btn.innerText = 'Ocultar comentários'; }
+      else { extra.classList.add('hidden'); btn.innerText = 'Ver todos os comentários'; }
     }
 
     function handleSelectPlan(label, priceFormatted, amount) {
       currentPlan = { label, priceFormatted, amount };
       isFirstPixCycle = true;
-
-      const modal = document.getElementById('pixModal');
-      const stepEmail = document.getElementById('stepEmail');
-      const stepPix = document.getElementById('stepPixDisplay');
-      const loading = document.getElementById('modalLoading');
-      const stepErrorFirst = document.getElementById('modalErrorFirstPix');
-      const stepFinalSupport = document.getElementById('modalFinalSupport');
-      const stepSuccess = document.getElementById('modalSuccess');
-
       document.getElementById('emailPlanSubtitle').innerText = `Assinatura ${label} — ${priceFormatted}`;
       document.getElementById('modalSubtitle').innerText = `Assinatura ${label} — ${priceFormatted}`;
-
-      stepEmail.classList.remove('hidden');
-      stepPix.classList.add('hidden');
-      loading.classList.add('hidden');
-      if (stepErrorFirst) stepErrorFirst.classList.add('hidden');
-      if (stepFinalSupport) stepFinalSupport.classList.add('hidden');
-      if (stepSuccess) stepSuccess.classList.add('hidden');
-      modal.classList.remove('hidden');
-
+      document.getElementById('stepEmail').classList.remove('hidden');
+      document.getElementById('stepPixDisplay').classList.add('hidden');
+      document.getElementById('modalLoading').classList.add('hidden');
+      document.getElementById('modalErrorFirstPix').classList.add('hidden');
+      document.getElementById('modalFinalSupport').classList.add('hidden');
+      document.getElementById('modalSuccess').classList.add('hidden');
+      document.getElementById('pixModal').classList.remove('hidden');
       setDeliveryMethod('link');
       document.getElementById('userEmailInput').value = '';
       lucide.createIcons();
@@ -763,129 +683,81 @@
 
     async function submitEmailAndGeneratePix(e) {
       if (e) e.preventDefault();
-
       let email = '';
       if (deliveryMethod === 'email') {
         email = document.getElementById('userEmailInput').value.trim();
-        if (!email || !email.includes('@')) {
-          alert('Por favor, informe um e-mail válido para receber o conteúdo.');
-          document.getElementById('userEmailInput').focus();
-          return;
-        }
+        if (!email || !email.includes('@')) { alert('Por favor, informe um e-mail válido.'); return; }
       }
-
-      const stepEmail = document.getElementById('stepEmail');
-      const stepPix = document.getElementById('stepPixDisplay');
-      const stepErrorFirst = document.getElementById('modalErrorFirstPix');
-      const stepFinalSupport = document.getElementById('modalFinalSupport');
-      const loading = document.getElementById('modalLoading');
-      const stepSuccess = document.getElementById('modalSuccess');
-
-      stepEmail.classList.add('hidden');
-      stepPix.classList.add('hidden');
-      if (stepErrorFirst) stepErrorFirst.classList.add('hidden');
-      if (stepFinalSupport) stepFinalSupport.classList.add('hidden');
-      if (stepSuccess) stepSuccess.classList.add('hidden');
-      loading.classList.remove('hidden');
+      document.getElementById('stepEmail').classList.add('hidden');
+      document.getElementById('stepPixDisplay').classList.add('hidden');
+      document.getElementById('modalErrorFirstPix').classList.add('hidden');
+      document.getElementById('modalFinalSupport').classList.add('hidden');
+      document.getElementById('modalSuccess').classList.add('hidden');
+      document.getElementById('modalLoading').classList.remove('hidden');
 
       const randomName = randomNames[Math.floor(Math.random() * randomNames.length)];
       const randomCpf = generateValidCPF();
       const externalId = `pamela-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
       if (window.location.protocol === 'file:') {
-        loading.classList.add('hidden');
-        showModalError(
-          'Você abriu a página diretamente pelo arquivo no Windows (file://). As funções da SmokePay rodam na Vercel (servidor). Suba o projeto para a Vercel para emitir a cobrança oficial.'
-        );
+        document.getElementById('modalLoading').classList.add('hidden');
+        alert('Abra o site pela Vercel (https://...), não pelo arquivo local.');
         return;
       }
 
       try {
         const res = await fetch('/api/pix/create', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-api-key': SMOKE_API_KEY
-          },
+          headers: { 'Content-Type': 'application/json', 'x-api-key': SMOKE_API_KEY },
           body: JSON.stringify({
             amount: currentPlan.amount,
             description: `Assinatura Pamela Lorrany - ${currentPlan.label}`,
             external_id: externalId,
-            webhook_url: `${window.location.origin}/api/webhook`,
-            customer: {
-              name: randomName,
-              email: email || 'link@entrega.com',
-              document: randomCpf
-            },
-            product: {
-              id: 'vip-' + currentPlan.label.toLowerCase().replace(/[^a-z0-9]/g, ''),
-              name: `Assinatura VIP ${currentPlan.label}`
-            }
+            webhook_url: `${window.location.origin}/api/webhook`
           })
         });
 
-        let data;
         const resText = await res.text();
-        try {
-          data = JSON.parse(resText);
-        } catch (err) {
-          throw new Error(`Resposta inválida do servidor (${res.status}): ${resText.substring(0, 150)}`);
-        }
+        let data;
+        try { data = JSON.parse(resText); } catch (err) { throw new Error(`Resposta inválida (${res.status}): ${resText.substring(0, 150)}`); }
 
         if (!res.ok || !data.success) {
-          const errDetail = data.error || (data.details && (data.details.error || data.details.message)) || 'Falha ao gerar cobrança no gateway SmokePay';
-          showModalError(errDetail, data);
+          const errDetail = data.error || (data.details && (data.details.error || data.details.message)) || 'Falha ao gerar cobrança no SmokePay';
+          document.getElementById('modalLoading').classList.add('hidden');
+          alert('Erro: ' + errDetail);
           return;
         }
 
         const tx = data.transaction || data;
-        const code = tx.pix_copia_cola || tx.copy_paste || data.pix_copia_cola || data.pixCode || tx.pix_code || tx.pixCode || tx.pix_copia_e_cola || '';
+        // Tenta TODOS os nomes de campo possíveis que um gateway PIX pode retornar
+        const code = tx.pix_copia_cola || tx.copy_paste || tx.pix_code || tx.pixCode ||
+                     tx.pix_copia_e_cola || tx.emv || tx.brcode || tx.qr_code_text ||
+                     tx.qrCode || tx.pix_copy_paste || tx.qrcode || tx.pixCopiaECola ||
+                     data.pix_copia_cola || data.pixCode || data.copy_paste || data.emv || '';
 
         if (code) {
           showPixResult({
             pixCode: code,
-            qr_code_base64: tx.qr_code_base64 || data.qr_code_base64 || tx.qrcode_base64 || tx.qrCodeBase64,
+            qr_code_base64: tx.qr_code_base64 || data.qr_code_base64 || tx.qrcode_base64 || tx.qrCodeBase64 || '',
             identifier: tx.id || tx.txid || tx.external_id || data.id || data.identifier || externalId
           });
         } else {
-          showModalError('O gateway SmokePay não retornou o código PIX na resposta.', data);
+          document.getElementById('modalLoading').classList.add('hidden');
+          alert('A API respondeu, mas o código PIX não foi encontrado na resposta. Verifique se o backend (api/create.js) está retornando o campo correto.');
+          console.log('Resposta completa da API:', data);
         }
       } catch (err) {
-        console.error('Erro ao gerar PIX:', err);
-        showModalError(
-          `Erro de conexão: ${err.message || 'Não foi possível se comunicar com o backend /api/pix/create'}. Verifique se o projeto foi publicado na Vercel.`
-        );
+        console.error('Erro:', err);
+        document.getElementById('modalLoading').classList.add('hidden');
+        alert('Erro de conexão: ' + (err.message || 'Verifique se o backend está publicado na Vercel.'));
       }
     }
 
-    function showModalError(message, details) {
-      const loading = document.getElementById('modalLoading');
-      const stepError = document.getElementById('modalError');
-      const errorText = document.getElementById('errorMessageText');
-
-      loading.classList.add('hidden');
-      if (stepError) stepError.classList.remove('hidden');
-
-      if (errorText) errorText.innerText = message;
-      lucide.createIcons();
-    }
-
-    function retryPayment() {
-      const stepEmail = document.getElementById('stepEmail');
-      const stepError = document.getElementById('modalError');
-      if (stepError) stepError.classList.add('hidden');
-      if (stepEmail) stepEmail.classList.remove('hidden');
-      lucide.createIcons();
-    }
-
     function showPixResult(data) {
-      const loading = document.getElementById('modalLoading');
-      const stepPix = document.getElementById('stepPixDisplay');
-      loading.classList.add('hidden');
-      stepPix.classList.remove('hidden');
-
-      currentPixCode = data.pixCode || data.pix_copy_paste || data.copy_paste || data.qr_code_text || '';
-      currentIdentifier = data.identifier || data.transaction_id || data.id || '';
+      document.getElementById('modalLoading').classList.add('hidden');
+      document.getElementById('stepPixDisplay').classList.remove('hidden');
+      currentPixCode = data.pixCode || data.pix_copy_paste || data.copy_paste || '';
+      currentIdentifier = data.identifier || '';
 
       const qrImg = document.getElementById('qrImg');
       const qrCanvas = document.getElementById('qrCanvas');
@@ -893,26 +765,13 @@
 
       const qrBase64 = data.qr_code_base64 || data.qr_code_url || data.img;
       if (qrBase64 && (qrBase64.startsWith('data:image') || qrBase64.startsWith('http'))) {
-        qrImg.src = qrBase64;
-        qrImg.classList.remove('hidden');
-        qrCanvas.classList.add('hidden');
+        qrImg.src = qrBase64; qrImg.classList.remove('hidden'); qrCanvas.classList.add('hidden');
       } else {
-        qrImg.classList.add('hidden');
-        qrCanvas.classList.remove('hidden');
-        new QRCode(qrCanvas, {
-          text: currentPixCode,
-          width: 208,
-          height: 208,
-          colorDark: '#000000',
-          colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.M
-        });
+        qrImg.classList.add('hidden'); qrCanvas.classList.remove('hidden');
+        new QRCode(qrCanvas, { text: currentPixCode, width: 208, height: 208, colorDark: '#000000', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
       }
-
       startCountdown(15 * 60);
-      if (currentIdentifier) {
-        startStatusPolling(currentIdentifier);
-      }
+      if (currentIdentifier) startStatusPolling(currentIdentifier);
       lucide.createIcons();
     }
 
@@ -921,48 +780,32 @@
       navigator.clipboard.writeText(currentPixCode);
       const btnText = document.getElementById('btnCopyText');
       btnText.innerText = '✓ Código copiado!';
-      setTimeout(() => {
-        btnText.innerText = 'Copiar código Pix';
-      }, 3500);
+      setTimeout(() => { btnText.innerText = 'Copiar código Pix'; }, 3500);
     }
 
     function startCountdown(sec) {
       if (countdownTimer) clearInterval(countdownTimer);
       let t = sec;
       const display = document.getElementById('pixTimer');
-
       countdownTimer = setInterval(() => {
-        let m = Math.floor(t / 60);
-        let s = t % 60;
+        let m = Math.floor(t / 60), s = t % 60;
         display.innerText = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
-        if (--t < 0) {
-          clearInterval(countdownTimer);
-          display.innerText = 'Expirado';
-        }
+        if (--t < 0) { clearInterval(countdownTimer); display.innerText = 'Expirado'; }
       }, 1000);
     }
 
     function startStatusPolling(id) {
       if (pollingTimer) clearInterval(pollingTimer);
-
       pollingTimer = setInterval(async () => {
         try {
-          let res = await fetch(`/api/pix/status/${encodeURIComponent(id)}`, {
-            headers: { 'x-api-key': SMOKE_API_KEY }
-          });
-          if (!res.ok) {
-            res = await fetch(`/api/pix/status?id=${encodeURIComponent(id)}`, {
-              headers: { 'x-api-key': SMOKE_API_KEY }
-            });
-          }
+          let res = await fetch(`/api/pix/status/${encodeURIComponent(id)}`, { headers: { 'x-api-key': SMOKE_API_KEY } });
+          if (!res.ok) res = await fetch(`/api/pix/status?id=${encodeURIComponent(id)}`, { headers: { 'x-api-key': SMOKE_API_KEY } });
           if (res.ok) {
             const data = await res.json();
             const tx = data.transaction || data;
             const status = (tx.status || data.status || '').toUpperCase();
-            if (status === 'PAID' || status === 'COMPLETED' || status === 'CONFIRMED' || status === 'APPROVED' || tx.paid_at || data.paid_at) {
-              clearInterval(pollingTimer);
-              clearInterval(countdownTimer);
-              handlePaymentApproved();
+            if (['PAID', 'COMPLETED', 'CONFIRMED', 'APPROVED'].includes(status) || tx.paid_at || data.paid_at) {
+              clearInterval(pollingTimer); clearInterval(countdownTimer); handlePaymentApproved();
             }
           }
         } catch (e) {}
@@ -971,12 +814,8 @@
 
     function handlePaymentApproved() {
       document.getElementById('stepPixDisplay').classList.add('hidden');
-
-      if (isFirstPixCycle) {
-        document.getElementById('modalErrorFirstPix').classList.remove('hidden');
-      } else {
-        document.getElementById('modalFinalSupport').classList.remove('hidden');
-      }
+      if (isFirstPixCycle) document.getElementById('modalErrorFirstPix').classList.remove('hidden');
+      else document.getElementById('modalFinalSupport').classList.remove('hidden');
       lucide.createIcons();
     }
 
@@ -985,7 +824,6 @@
       document.getElementById('modalErrorFirstPix').classList.add('hidden');
       document.getElementById('stepEmail').classList.add('hidden');
       document.getElementById('stepPixDisplay').classList.add('hidden');
-
       submitEmailAndGeneratePix(null);
     }
 
@@ -994,7 +832,6 @@
       if (pollingTimer) clearInterval(pollingTimer);
       if (countdownTimer) clearInterval(countdownTimer);
     }
-
   </script>
 </body>
 </html>
