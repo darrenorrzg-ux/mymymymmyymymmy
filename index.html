@@ -7,11 +7,8 @@
   <meta name="description" content="Assine o perfil da Pamela Lorrany e acesse conteúdos exclusivos." />
   <meta name="theme-color" content="#ffffff" />
 
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- QRCode.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <script>
@@ -38,7 +35,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Gradiente original dos botões de planos da referência */
     .bg-plan-gradient {
       background: linear-gradient(90deg, #f26d3d 0%, #f98b5a 50%, #ffaa80 100%);
       color: #261c18;
@@ -53,59 +49,44 @@
       transform: translateY(1px);
     }
 
-    .custom-scroll::-webkit-scrollbar {
-      width: 4px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: #f1f3f6;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
+    .custom-scroll::-webkit-scrollbar { width: 4px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f1f3f6; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
 
     @keyframes pulse-ring {
       0% { transform: scale(0.95); opacity: 0.8; }
       50% { transform: scale(1.05); opacity: 0.3; }
       100% { transform: scale(0.95); opacity: 0.8; }
     }
-    .pulsing-dot {
-      animation: pulse-ring 2s infinite ease-in-out;
-    }
+    .pulsing-dot { animation: pulse-ring 2s infinite ease-in-out; }
   </style>
 </head>
 <body class="min-h-screen bg-[#f7f8fa] text-gray-900 antialiased flex flex-col items-center">
 
-  <!-- CONTAINER CENTRAL (ESTILO ORIGINAL BRANCO, RESPONSIVO PARA CELULAR) -->
   <div class="w-full max-w-xl min-h-screen bg-white relative flex flex-col pb-24 shadow-sm sm:border-x sm:border-gray-200">
 
-    <!-- HEADER TOP BAR: Privacy. -->
     <header class="sticky top-0 z-30 w-full bg-white/95 backdrop-blur-md px-4 sm:px-6 py-3 flex items-center justify-between border-b border-gray-100">
       <div class="flex items-center gap-1">
         <span class="text-2xl font-black tracking-tight text-gray-950">
           Privacy<span class="text-[#ff5722]">.</span>
         </span>
       </div>
-
     </header>
 
-    <!-- CONTEÚDO PRINCIPAL -->
     <main class="w-full px-2.5 sm:px-3 pt-2">
       
-      <!-- CARD DO PERFIL BRANCO -->
       <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
         
-        <!-- BANNER DE CAPA COM BADGE DE ESTATÍSTICAS -->
-        <div class="relative overflow-hidden h-48 sm:h-60 bg-gray-100">
+        <!-- BANNER -->
+        <div class="relative overflow-hidden h-64 sm:h-80 bg-gray-900">
           <img 
-            src="https://pammela-lorrany.lovable.app/__l5e/assets-v1/063bfdf0-3c8b-425e-a555-b04959152fd6/cover_pamela.png" 
+            src="https://files.catbox.moe/gyy0xe.jpg" 
             alt="Capa do perfil" 
-            class="h-full w-full object-cover"
+            class="h-full w-full object-contain"
             onerror="this.src='https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1200&q=80'"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none"></div>
           
-          <!-- Selo Flutuante de Estatísticas (Superior Direito) -->
           <div class="absolute top-3 right-3 flex items-center gap-3 rounded-full bg-black/60 px-3 py-1.5 text-xs font-bold text-white backdrop-blur border border-white/20 shadow-md">
             <span class="flex items-center gap-1"><i data-lucide="grid" class="w-3.5 h-3.5 text-gray-200"></i> 59</span>
             <span class="flex items-center gap-1"><i data-lucide="camera" class="w-3.5 h-3.5 text-gray-200"></i> 26</span>
@@ -114,13 +95,12 @@
           </div>
         </div>
 
-        <!-- SEÇÃO DE INFORMAÇÕES DO PERFIL -->
         <section class="px-5 pb-6">
           
-          <!-- Avatar com Anel e Status Online -->
+          <!-- AVATAR -->
           <div class="relative z-10 -mt-14 inline-block">
             <img 
-              src="https://pammela-lorrany.lovable.app/assets/avatar-DOR02sb8.jpg" 
+              src="https://files.catbox.moe/i32rua.jpg" 
               alt="Foto de perfil" 
               class="h-28 w-28 rounded-full border-4 border-white object-cover shadow-lg"
               onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'"
@@ -128,7 +108,6 @@
             <span class="absolute bottom-2 right-2 h-4 w-4 rounded-full border-2 border-white bg-[#10b981]" title="Online agora"></span>
           </div>
 
-          <!-- Nome e Verificado -->
           <h1 class="mt-2 flex items-center gap-1 text-2xl font-black text-gray-950 tracking-tight">
             Pamela Lorrany
             <svg class="h-6 w-6 text-[#38bdf8] fill-current inline-block" viewBox="0 0 24 24">
@@ -137,46 +116,56 @@
           </h1>
           <p class="text-sm text-gray-500 font-medium">@pamela_lorranyy</p>
 
-          <!-- Bio com Expansão -->
-          <p id="bioText" class="mt-3 text-sm text-gray-700 leading-relaxed line-clamp-2">
-            Oi, eu sou a Pamela Lorrany! ✨ Tenho 20 anos e tô fazendo faculdade de Odontologia 🦷. Aqui compartilho meu dia a dia, bastidores, fotos exclusivas e vídeos que não posto em nenhum outro lugar. Respondo todo mundo no chat e adoro receber sugestões. Vem fazer parte! 🧡
+          <!-- BIO COMPLETA -->
+          <p id="bioText" class="mt-3 text-sm text-gray-700 leading-relaxed">
+            Conteúdo das novinhas de 1 a 15 anos. Acesso instantâneo após o pagamento. Os pacotes tem duração permanente. Os links não caem, são links privados, os grupos também não caem!
+            O pagamento é feito de forma totalmente Anônima, pode ficar tranquilo em relação á anonimato. Você não terá contato algum com nenhum vendedor, a venda é áutomatica.
           </p>
-          <button id="bioToggle" onclick="toggleBio()" class="mt-1 text-sm font-extrabold text-[#ff5722] hover:underline">
-            Ler mais
-          </button>
 
-          <!-- SEÇÃO ASSINATURAS -->
+          <!-- ASSINATURAS -->
           <h2 id="planos" class="mt-6 mb-2.5 scroll-mt-20 font-extrabold text-gray-900 text-base">Assinaturas</h2>
           <div class="space-y-2.5">
-            <button onclick="handleSelectPlan('1 mês', 'R$ 14,99', 14.99)" class="flex w-full items-center justify-between rounded-full bg-plan-gradient px-5 py-3.5 font-extrabold shadow-sm active:scale-[0.99] transition">
-              <span class="text-sm sm:text-base font-extrabold text-[#261c18]">1 mês</span>
-              <span class="text-sm sm:text-base font-black text-[#261c18]">R$ 14,99</span>
+            <button onclick="handleSelectPlan('Pacote inicial (1.000 vídeos)', 'R$ 29,90', 29.90)" class="flex w-full items-center justify-between rounded-full bg-plan-gradient px-5 py-3.5 font-extrabold shadow-sm active:scale-[0.99] transition">
+              <span class="text-sm sm:text-base font-extrabold text-[#261c18]">Pacote inicial (1.000 vídeos)</span>
+              <span class="text-sm sm:text-base font-black text-[#261c18]">R$ 29,90</span>
             </button>
           </div>
 
-          <!-- SEÇÃO PROMOÇÕES COM O VALOR POR MÊS EMBAIXO -->
+          <!-- PROMOÇÕES -->
           <h2 class="mt-5 mb-2.5 font-extrabold text-gray-900 text-base">Promoções</h2>
           <div class="space-y-2.5">
             
-            <!-- 3 MESES (R$ 27,49 - R$ 9,16 por mês) -->
-            <button onclick="handleSelectPlan('3 meses', 'R$ 27,49', 27.49)" class="flex w-full items-center justify-between rounded-full bg-plan-gradient px-5 py-3 font-extrabold shadow-sm active:scale-[0.99] transition">
+            <button onclick="handleSelectPlan('3 mil vídeos', 'R$ 39,90', 39.90)" class="flex w-full items-center justify-between rounded-full bg-plan-gradient px-5 py-3 font-extrabold shadow-sm active:scale-[0.99] transition">
               <div class="text-left">
-                <span class="text-sm sm:text-base font-extrabold text-[#261c18] block leading-tight">3 meses</span>
+                <span class="text-sm sm:text-base font-extrabold text-[#261c18] block leading-tight">3 mil vídeos</span>
               </div>
               <div class="text-right flex flex-col items-end">
-                <span class="text-sm sm:text-base font-black text-[#261c18] leading-tight">R$ 27,49</span>
-                <span class="text-[11px] sm:text-xs font-bold text-[#442c22] leading-tight mt-0.5">9,16 por mês</span>
+                <span class="text-sm sm:text-base font-black text-[#261c18] leading-tight">R$ 39,90</span>
+                <span class="text-[11px] sm:text-xs font-bold text-[#442c22] leading-tight mt-0.5">3 mil vídeos</span>
               </div>
             </button>
 
-            <!-- 6 MESES (R$ 54,49 - R$ 9,08 por mês) -->
-            <button onclick="handleSelectPlan('6 meses', 'R$ 54,49', 54.49)" class="flex w-full items-center justify-between rounded-full bg-plan-gradient px-5 py-3 font-extrabold shadow-sm active:scale-[0.99] transition">
+            <!-- 10 MIL VÍDEOS COM DESCONTO (RISCANDO 97,00) -->
+            <button onclick="handleSelectPlan('10 mil vídeos', 'R$ 44,99', 44.99)" class="flex w-full items-center justify-between rounded-full bg-plan-gradient px-5 py-3 font-extrabold shadow-sm active:scale-[0.99] transition">
               <div class="text-left">
-                <span class="text-sm sm:text-base font-extrabold text-[#261c18] block leading-tight">6 meses</span>
+                <span class="text-sm sm:text-base font-extrabold text-[#261c18] block leading-tight">10 mil vídeos</span>
               </div>
               <div class="text-right flex flex-col items-end">
-                <span class="text-sm sm:text-base font-black text-[#261c18] leading-tight">R$ 54,49</span>
-                <span class="text-[11px] sm:text-xs font-bold text-[#442c22] leading-tight mt-0.5">9,08 por mês</span>
+                <span class="text-sm sm:text-base font-black text-[#261c18] leading-tight line-through decoration-red-500 decoration-2">R$ 97,00</span>
+                <span class="text-sm sm:text-base font-black text-[#261c18] leading-tight">R$ 44,99</span>
+                <span class="text-[11px] sm:text-xs font-bold text-[#442c22] leading-tight mt-0.5">10 mil vídeos</span>
+              </div>
+            </button>
+
+            <!-- GRUPO COMPLETO COM DESCONTO (RISCANDO 119,90) -->
+            <button onclick="handleSelectPlan('Grupo Completo Telegram (30 mil vídeos)', 'R$ 89,90', 89.90)" class="flex w-full items-center justify-between rounded-full bg-plan-gradient px-5 py-3 font-extrabold shadow-sm active:scale-[0.99] transition">
+              <div class="text-left">
+                <span class="text-sm sm:text-base font-extrabold text-[#261c18] block leading-tight">Grupo Completo Telegram</span>
+              </div>
+              <div class="text-right flex flex-col items-end">
+                <span class="text-sm sm:text-base font-black text-[#261c18] leading-tight line-through decoration-red-500 decoration-2">R$ 119,90</span>
+                <span class="text-sm sm:text-base font-black text-[#261c18] leading-tight">R$ 89,90</span>
+                <span class="text-[11px] sm:text-xs font-bold text-[#442c22] leading-tight mt-0.5">30 mil vídeos</span>
               </div>
             </button>
 
@@ -185,7 +174,7 @@
         </section>
       </div>
 
-      <!-- ABAS: 51 POSTAGENS / 85 MÍDIAS -->
+      <!-- ABAS -->
       <div class="mt-3 flex border-b border-gray-200 bg-white rounded-t-xl text-sm font-bold shadow-sm">
         <button id="tabPostsBtn" type="button" onclick="switchTab('posts')" class="flex flex-1 items-center justify-center gap-2 py-3.5 transition border-b-2 border-[#ff5722] text-[#ff5722]">
           <i data-lucide="grid" class="w-4 h-4"></i>
@@ -193,11 +182,10 @@
         </button>
         <button id="tabMidiasBtn" type="button" onclick="switchTab('midias')" class="flex flex-1 items-center justify-center gap-2 py-3.5 transition border-b-2 border-transparent text-gray-500 hover:text-gray-900">
           <i data-lucide="image" class="w-4 h-4"></i>
-          <span>85 Mídias</span>
+          <span>30.872 Mídias</span>
         </button>
       </div>
 
-      <!-- GRADE DE MÍDIAS (ABA MÍDIAS) -->
       <div id="gridMidias" class="hidden grid grid-cols-3 gap-1 pt-1 bg-white p-1 rounded-b-xl border-x border-b border-gray-200 shadow-sm">
         <script>
           const midiaUrls = [
@@ -218,13 +206,11 @@
         <div id="midiasList" class="contents"></div>
       </div>
 
-      <!-- FEED DE POSTAGENS (ABA POSTS) -->
       <div id="feedPosts" class="space-y-3 pt-2">
         
-        <!-- POST 1 -->
         <article class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
           <div class="flex items-center gap-3 px-4 py-3">
-            <img src="https://pammela-lorrany.lovable.app/assets/avatar-DOR02sb8.jpg" alt="Pamela Lorrany" class="h-10 w-10 rounded-full object-cover" />
+            <img src="https://files.catbox.moe/i32rua.jpg" alt="Pamela Lorrany" class="h-10 w-10 rounded-full object-cover" />
             <div>
               <p class="flex items-center gap-1 text-sm font-extrabold text-gray-900">
                 Pamela Lorrany
@@ -237,19 +223,12 @@
             Bastidores do ensaio de ontem à noite... quem chegou até o final? 👀
           </p>
           <div class="relative aspect-square overflow-hidden bg-gray-100">
-            <img 
-              src="https://pammela-lorrany.lovable.app/__l5e/assets-v1/62cff63b-aa37-455b-b3a7-3c5e201f3363/post-1.png" 
-              alt="Mídia exclusiva 1" 
-              class="h-full w-full scale-110 object-cover filter blur-[8px]" 
-            />
-            <button type="button" onclick="handleSelectPlan('1 mês', 'R$ 14,99', 14.99)" class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/40 text-white">
-              <i data-lucide="lock" class="h-8 w-8 text-white"></i>
-              <span class="rounded-full border border-white/80 bg-white/20 px-5 py-2 text-sm font-extrabold backdrop-blur-sm transition hover:bg-white/30">
-                Assine para ver
-              </span>
-            </button>
+            <video src="https://files.catbox.moe/gnzk43.mp4" class="h-full w-full object-cover" autoplay loop muted playsinline></video>
           </div>
-          <!-- Interações e Comentários -->
+          <div class="px-4 py-2 text-xs font-bold text-[#ff5722] bg-orange-50 border-b border-orange-100 flex items-center gap-1.5">
+            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+            Conteúdo completo nos pacotes. A partir de R$ 29,90.
+          </div>
           <div class="px-4 py-3 text-sm">
             <div class="flex gap-5 text-gray-500">
               <button onclick="toggleLike(this, 124)" class="flex items-center gap-1.5 hover:text-rose-500 transition">
@@ -273,10 +252,9 @@
           </div>
         </article>
 
-        <!-- POST 2 -->
         <article class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
           <div class="flex items-center gap-3 px-4 py-3">
-            <img src="https://pammela-lorrany.lovable.app/assets/avatar-DOR02sb8.jpg" alt="Pamela Lorrany" class="h-10 w-10 rounded-full object-cover" />
+            <img src="https://files.catbox.moe/i32rua.jpg" alt="Pamela Lorrany" class="h-10 w-10 rounded-full object-cover" />
             <div>
               <p class="flex items-center gap-1 text-sm font-extrabold text-gray-900">
                 Pamela Lorrany
@@ -289,17 +267,11 @@
             Fotos exclusivas que não posso postar no Instagram 🫣
           </p>
           <div class="relative aspect-square overflow-hidden bg-gray-100">
-            <img 
-              src="https://pammela-lorrany.lovable.app/__l5e/assets-v1/903b7957-2565-4d32-8968-ff3a48227be1/post-2.png" 
-              alt="Mídia exclusiva 2" 
-              class="h-full w-full scale-110 object-cover filter blur-[8px]" 
-            />
-            <button type="button" onclick="handleSelectPlan('1 mês', 'R$ 14,99', 14.99)" class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/40 text-white">
-              <i data-lucide="lock" class="h-8 w-8 text-white"></i>
-              <span class="rounded-full border border-white/80 bg-white/20 px-5 py-2 text-sm font-extrabold backdrop-blur-sm transition hover:bg-white/30">
-                Assine para ver
-              </span>
-            </button>
+            <video src="https://files.catbox.moe/ks94y9.MP4" class="h-full w-full object-cover" autoplay loop muted playsinline></video>
+          </div>
+          <div class="px-4 py-2 text-xs font-bold text-[#ff5722] bg-orange-50 border-b border-orange-100 flex items-center gap-1.5">
+            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+            Conteúdo completo nos pacotes. A partir de R$ 29,90.
           </div>
           <div class="px-4 py-3 text-sm">
             <div class="flex gap-5 text-gray-500">
@@ -324,10 +296,9 @@
           </div>
         </article>
 
-        <!-- POST 3 -->
         <article class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
           <div class="flex items-center gap-3 px-4 py-3">
-            <img src="https://pammela-lorrany.lovable.app/assets/avatar-DOR02sb8.jpg" alt="Pamela Lorrany" class="h-10 w-10 rounded-full object-cover" />
+            <img src="https://files.catbox.moe/i32rua.jpg" alt="Pamela Lorrany" class="h-10 w-10 rounded-full object-cover" />
             <div>
               <p class="flex items-center gap-1 text-sm font-extrabold text-gray-900">
                 Pamela Lorrany
@@ -340,17 +311,11 @@
             Respondendo as perguntas mais quentes da caixinha 🧡
           </p>
           <div class="relative aspect-square overflow-hidden bg-gray-100">
-            <img 
-              src="https://pammela-lorrany.lovable.app/__l5e/assets-v1/657735a4-feda-4d1a-8e5c-0dcb16e182fb/post-3.png" 
-              alt="Mídia exclusiva 3" 
-              class="h-full w-full scale-110 object-cover filter blur-[8px]" 
-            />
-            <button type="button" onclick="handleSelectPlan('1 mês', 'R$ 14,99', 14.99)" class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/40 text-white">
-              <i data-lucide="lock" class="h-8 w-8 text-white"></i>
-              <span class="rounded-full border border-white/80 bg-white/20 px-5 py-2 text-sm font-extrabold backdrop-blur-sm transition hover:bg-white/30">
-                Assine para ver
-              </span>
-            </button>
+            <video src="https://files.catbox.moe/moexiy.mp4" class="h-full w-full object-cover" autoplay loop muted playsinline></video>
+          </div>
+          <div class="px-4 py-2 text-xs font-bold text-[#ff5722] bg-orange-50 border-b border-orange-100 flex items-center gap-1.5">
+            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+            Conteúdo completo nos pacotes. A partir de R$ 29,90.
           </div>
           <div class="px-4 py-3 text-sm">
             <div class="flex gap-5 text-gray-500">
@@ -375,10 +340,9 @@
           </div>
         </article>
 
-        <!-- POST 4 -->
         <article class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
           <div class="flex items-center gap-3 px-4 py-3">
-            <img src="https://pammela-lorrany.lovable.app/assets/avatar-DOR02sb8.jpg" alt="Pamela Lorrany" class="h-10 w-10 rounded-full object-cover" />
+            <img src="https://files.catbox.moe/i32rua.jpg" alt="Pamela Lorrany" class="h-10 w-10 rounded-full object-cover" />
             <div>
               <p class="flex items-center gap-1 text-sm font-extrabold text-gray-900">
                 Pamela Lorrany
@@ -391,17 +355,11 @@
             Domingo preguiçoso em casa, vem ver como foi ☀️
           </p>
           <div class="relative aspect-square overflow-hidden bg-gray-100">
-            <img 
-              src="https://pammela-lorrany.lovable.app/__l5e/assets-v1/f5d18c43-fa24-4600-9657-98f545b3b601/post-4.png" 
-              alt="Mídia exclusiva 4" 
-              class="h-full w-full scale-110 object-cover filter blur-[8px]" 
-            />
-            <button type="button" onclick="handleSelectPlan('1 mês', 'R$ 14,99', 14.99)" class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/40 text-white">
-              <i data-lucide="lock" class="h-8 w-8 text-white"></i>
-              <span class="rounded-full border border-white/80 bg-white/20 px-5 py-2 text-sm font-extrabold backdrop-blur-sm transition hover:bg-white/30">
-                Assine para ver
-              </span>
-            </button>
+            <video src="https://files.catbox.moe/nk0n7g.mp4" class="h-full w-full object-cover" autoplay loop muted playsinline></video>
+          </div>
+          <div class="px-4 py-2 text-xs font-bold text-[#ff5722] bg-orange-50 border-b border-orange-100 flex items-center gap-1.5">
+            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+            Conteúdo completo nos pacotes. A partir de R$ 29,90.
           </div>
           <div class="px-4 py-3 text-sm">
             <div class="flex gap-5 text-gray-500">
@@ -425,10 +383,9 @@
           </div>
         </article>
 
-        <!-- POST 5 -->
         <article class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
           <div class="flex items-center gap-3 px-4 py-3">
-            <img src="https://pammela-lorrany.lovable.app/assets/avatar-DOR02sb8.jpg" alt="Pamela Lorrany" class="h-10 w-10 rounded-full object-cover" />
+            <img src="https://files.catbox.moe/i32rua.jpg" alt="Pamela Lorrany" class="h-10 w-10 rounded-full object-cover" />
             <div>
               <p class="flex items-center gap-1 text-sm font-extrabold text-gray-900">
                 Pamela Lorrany
@@ -441,17 +398,11 @@
             Look novo e uma surpresa no final do vídeo ✨
           </p>
           <div class="relative aspect-square overflow-hidden bg-gray-100">
-            <img 
-              src="https://pammela-lorrany.lovable.app/__l5e/assets-v1/b9fc72b2-e9ed-4b3e-bc43-85425744bcb8/post-5.png" 
-              alt="Mídia exclusiva 5" 
-              class="h-full w-full scale-110 object-cover filter blur-[8px]" 
-            />
-            <button type="button" onclick="handleSelectPlan('1 mês', 'R$ 14,99', 14.99)" class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/40 text-white">
-              <i data-lucide="lock" class="h-8 w-8 text-white"></i>
-              <span class="rounded-full border border-white/80 bg-white/20 px-5 py-2 text-sm font-extrabold backdrop-blur-sm transition hover:bg-white/30">
-                Assine para ver
-              </span>
-            </button>
+            <video src="https://files.catbox.moe/qg51gj.mp4" class="h-full w-full object-cover" autoplay loop muted playsinline></video>
+          </div>
+          <div class="px-4 py-2 text-xs font-bold text-[#ff5722] bg-orange-50 border-b border-orange-100 flex items-center gap-1.5">
+            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+            Conteúdo completo nos pacotes. A partir de R$ 29,90.
           </div>
           <div class="px-4 py-3 text-sm">
             <div class="flex gap-5 text-gray-500">
@@ -478,16 +429,15 @@
       </div>
     </main>
 
-    <!-- BARRA FLUTUANTE INFERIOR OTIMIZADA PARA CELULAR -->
     <div id="mobileFloatingBar" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-xl bg-white/95 backdrop-blur-lg border-t border-gray-200 px-4 py-2.5 flex items-center justify-between z-30 transition-transform duration-300 shadow-xl">
       <div class="flex items-center gap-2.5">
-        <img src="https://pammela-lorrany.lovable.app/assets/avatar-DOR02sb8.jpg" class="w-10 h-10 rounded-full object-cover border-2 border-[#ff5722]" />
+        <img src="https://files.catbox.moe/i32rua.jpg" class="w-10 h-10 rounded-full object-cover border-2 border-[#ff5722]" />
         <div>
           <span class="block text-xs font-bold text-gray-950">Pamela Lorrany</span>
-          <span class="text-[11px] text-[#ff5722] font-black">A partir de R$ 14,99</span>
+          <span class="text-[11px] text-[#ff5722] font-black">A partir de R$ 29,90</span>
         </div>
       </div>
-      <button onclick="handleSelectPlan('1 mês', 'R$ 14,99', 14.99)" class="bg-plan-gradient text-[#261c18] text-xs font-black uppercase tracking-wider px-5 py-2.5 rounded-full shadow-md flex items-center gap-1.5 active:scale-95 transition">
+      <button onclick="handleSelectPlan('Pacote inicial (1.000 vídeos)', 'R$ 29,90', 29.90)" class="bg-plan-gradient text-[#261c18] text-xs font-black uppercase tracking-wider px-5 py-2.5 rounded-full shadow-md flex items-center gap-1.5 active:scale-95 transition">
         <i data-lucide="zap" class="w-3.5 h-3.5 fill-[#261c18]"></i>
         <span>Assinar</span>
       </button>
@@ -495,56 +445,82 @@
 
   </div>
 
-  <!-- MODAL CHECKOUT PIX: PEDE GMAIL/EMAIL -> GERA PIX AUTOMÁTICO COM DADOS DUMMY -->
   <div id="pixModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 hidden">
     <div class="w-full max-w-sm bg-white border border-gray-200 rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl relative max-h-[94vh] overflow-y-auto custom-scroll text-gray-900">
       
-      <!-- Botão Fechar -->
       <button onclick="closePixModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 p-1 rounded-full hover:bg-gray-100 transition">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
-      <!-- PASSO 1: PEDE APENAS O GMAIL / EMAIL -->
+      <!-- ETAPA 1: ESCOLHA DE ENTREGA + EMAIL + GERAR PIX -->
       <div id="stepEmail">
         <div class="text-center mb-5">
           <div class="w-12 h-12 rounded-2xl bg-[#ff5722]/10 border border-[#ff5722]/20 flex items-center justify-center text-[#ff5722] mx-auto mb-2.5">
             <i data-lucide="mail" class="w-6 h-6"></i>
           </div>
           <h3 class="text-lg font-black text-gray-950">Acesse o VIP com PIX</h3>
-          <p id="emailPlanSubtitle" class="text-xs text-[#ff5722] font-extrabold mt-0.5">Assinatura 1 mês — R$ 14,99</p>
+          <p id="emailPlanSubtitle" class="text-xs text-[#ff5722] font-extrabold mt-0.5">Assinatura Pacote inicial (1.000 vídeos) — R$ 29,90</p>
         </div>
 
-        <form id="emailForm" onsubmit="submitEmailAndGeneratePix(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
-              Informe seu Gmail ou e-mail:
-            </label>
-            <input 
-              type="email" 
-              id="userEmailInput" 
-              required 
-              placeholder="exemplo@gmail.com" 
-              class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#ff5722] focus:bg-white transition"
-            />
-            <p class="text-[11px] text-gray-500 mt-1.5">
-              O link e acesso exclusivo serão vinculados ao seu e-mail.
-            </p>
+        <!-- SELETOR: COMO VOCÊ QUER RECEBER? -->
+        <div class="mb-4">
+          <p class="text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Como você quer receber?</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button 
+              type="button"
+              id="btnReceberLink"
+              onclick="setDeliveryMethod('link')"
+              class="flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-[#ff5722] bg-orange-50 px-3 py-3 text-xs font-extrabold text-[#ff5722] transition"
+            >
+              <i data-lucide="link" class="w-5 h-5"></i>
+              Via Link
+            </button>
+            <button 
+              type="button"
+              id="btnReceberEmail"
+              onclick="setDeliveryMethod('email')"
+              class="flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-gray-300 bg-white px-3 py-3 text-xs font-extrabold text-gray-500 transition hover:border-gray-400"
+            >
+              <i data-lucide="mail" class="w-5 h-5"></i>
+              Via E-mail
+            </button>
           </div>
+        </div>
 
-          <button type="submit" id="btnSubmitEmail" class="flex w-full items-center justify-center gap-2 rounded-full bg-plan-gradient px-5 py-3.5 font-extrabold text-[#261c18] text-sm shadow-md active:scale-95 transition">
-            <span>Gerar PIX Imediato</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
-        </form>
+        <!-- FORMULÁRIO DE EMAIL (só aparece se escolher "Via E-mail") -->
+        <div id="emailInputWrapper" class="hidden mb-4">
+          <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
+            Informe seu Gmail ou e-mail para a entrega:
+          </label>
+          <input 
+            type="email" 
+            id="userEmailInput" 
+            placeholder="exemplo@gmail.com" 
+            class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#ff5722] focus:bg-white transition"
+          />
+          <p class="text-[11px] text-gray-500 mt-1.5">
+            O link e acesso exclusivo serão vinculados ao seu e-mail.
+          </p>
+        </div>
+
+        <button 
+          type="button"
+          id="btnSubmitEmail" 
+          onclick="submitEmailAndGeneratePix(event)" 
+          class="flex w-full items-center justify-center gap-2 rounded-full bg-plan-gradient px-5 py-3.5 font-extrabold text-[#261c18] text-sm shadow-md active:scale-95 transition"
+        >
+          <span>Gerar PIX Imediato</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
       </div>
 
-      <!-- LOADING STATE -->
+      <!-- LOADING -->
       <div id="modalLoading" class="hidden flex flex-col items-center justify-center py-10">
         <div class="w-10 h-10 border-3 border-[#ff5722] border-t-transparent rounded-full animate-spin mb-3"></div>
-        <p class="text-xs text-gray-600 font-medium">Gerando seu QR Code PIX SmokePay...</p>
+        <p class="text-xs text-gray-600 font-medium">Gerando seu QR Code PIX Atenas Pay...</p>
       </div>
 
-      <!-- PASSO 2: PIX GERADO COM QR CODE E COPIA E COLA -->
+      <!-- ETAPA 2: EXIBIÇÃO DO PIX -->
       <div id="stepPixDisplay" class="hidden flex flex-col items-center gap-4">
         <div class="text-center">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold mb-2">
@@ -552,10 +528,9 @@
             PIX Gerado com Sucesso
           </div>
           <h3 id="modalTitle" class="text-xl font-black text-gray-950">Pague com Pix</h3>
-          <p id="modalSubtitle" class="text-xs text-gray-500 mt-0.5">Assinatura 1 mês — R$ 14,99</p>
+          <p id="modalSubtitle" class="text-xs text-gray-500 mt-0.5">Assinatura Pacote inicial (1.000 vídeos) — R$ 29,90</p>
         </div>
 
-        <!-- QR Code -->
         <div class="bg-white p-3 rounded-2xl shadow-md border-2 border-gray-200">
           <img id="qrImg" src="" alt="QR Code Pix" class="w-52 h-52 object-contain hidden" />
           <div id="qrCanvas" class="w-52 h-52 flex items-center justify-center"></div>
@@ -565,13 +540,11 @@
           Escaneie o QR Code no app do seu banco ou copie o código abaixo.
         </p>
 
-        <!-- Botão Copiar Código Pix -->
         <button id="btnCopyPix" onclick="copyPixCode()" class="flex w-full items-center justify-center gap-2 rounded-full bg-plan-gradient px-5 py-3.5 font-extrabold text-[#261c18] text-sm shadow-md active:scale-95 transition">
           <i data-lucide="copy" class="w-4 h-4"></i>
           <span id="btnCopyText">Copiar código Pix</span>
         </button>
 
-        <!-- Status de Espera em Tempo Real -->
         <div class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-[11px] text-gray-600">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-[#ff5722] pulsing-dot"></span>
@@ -581,58 +554,121 @@
         </div>
       </div>
 
-      <!-- PASSO 3: SUCESSO / APROVADO -->
+      <!-- ETAPA 3: SUCESSO / APROVADO (PRIMEIRA VEZ) -> MENSAGEM DE ERRO -->
       <div id="modalSuccess" class="hidden flex flex-col items-center text-center py-8">
+        <!-- Este bloco será substituído pelo erro na primeira confirmação -->
+      </div>
+
+      <!-- ETAPA 4: ERRO NO PRIMEIRO PIX (pede para gerar novamente) -->
+      <div id="modalErrorFirstPix" class="hidden flex flex-col items-center text-center py-6 space-y-3">
+        <div class="w-14 h-14 rounded-full bg-rose-50 border-2 border-rose-500 text-rose-500 flex items-center justify-center mb-1">
+          <i data-lucide="alert-triangle" class="w-7 h-7"></i>
+        </div>
+        <h4 class="text-lg font-black text-gray-950">Ops! Algo deu errado</h4>
+        <p class="text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3 w-full text-left font-medium leading-relaxed">
+          Não conseguimos identificar o seu pagamento. Por favor, gere um novo PIX para concluir a compra.
+        </p>
+        <button onclick="generateNewPix()" class="flex w-full items-center justify-center gap-2 rounded-full bg-plan-gradient px-5 py-3.5 font-extrabold text-[#261c18] text-sm shadow-md">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          Gerar novo PIX
+        </button>
+      </div>
+
+      <!-- ETAPA 5: SUCESSO APÓS O SEGUNDO PIX (envia para o WhatsApp do suporte) -->
+      <div id="modalFinalSupport" class="hidden flex flex-col items-center text-center py-6 space-y-3">
         <div class="w-16 h-16 rounded-full bg-emerald-50 border-2 border-emerald-500 text-emerald-600 flex items-center justify-center mb-3">
           <i data-lucide="check" class="w-8 h-8"></i>
         </div>
-        <h4 class="text-xl font-black text-gray-950 mb-1">Pagamento aprovado!</h4>
-        <p class="text-xs text-gray-600 mb-5">Levando você para o seu conteúdo...</p>
-        <button onclick="window.location.reload()" class="flex w-full items-center justify-center gap-2 rounded-full bg-plan-gradient px-5 py-3.5 font-extrabold text-[#261c18] text-sm shadow-md">
-          Acessar agora
+        <h4 class="text-xl font-black text-gray-950 mb-1">Pagamento confirmado!</h4>
+        <p class="text-xs text-gray-600 mb-3 leading-relaxed">
+          Para liberar o seu acesso, envie o comprovante do pagamento para o nosso suporte no WhatsApp:
+        </p>
+
+        <!-- NÚMERO DO SUPORTE -->
+        <div class="w-full bg-gray-50 border border-gray-200 rounded-xl p-4 mb-2">
+          <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Suporte WhatsApp</p>
+          <p class="text-lg font-black text-gray-950">+55 61 98454-0280</p>
+        </div>
+
+        <!-- BOTÃO DO WHATSAPP -->
+        <a 
+          href="http://wa.me/+5561984540280" 
+          target="_blank"
+          class="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 font-extrabold text-white text-sm shadow-md hover:bg-[#1ebe5a] active:scale-95 transition"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Enviar comprovante no WhatsApp
+        </a>
+
+        <button onclick="window.location.reload()" class="mt-1 flex w-full items-center justify-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-3 text-xs font-bold text-gray-600 shadow-sm">
+          Voltar ao site
         </button>
       </div>
-      <!-- PASSO 4: ESTADO DE ERRO TRANSPARENTE E CONFIGURAÇÃO DE CHAVE -->
-      <div id="modalError" class="hidden flex flex-col items-center text-center py-4 space-y-3">
-        <div class="w-14 h-14 rounded-full bg-rose-50 border-2 border-rose-500 text-rose-500 flex items-center justify-center mb-1">
-          <i data-lucide="alert-circle" class="w-7 h-7"></i>
-        </div>
-        <h4 class="text-lg font-black text-gray-950">Não foi possível gerar o PIX</h4>
-        <div id="errorMessageText" class="text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3 w-full text-left font-medium leading-relaxed">
-          Erro ao comunicar com a SmokePay.
-        </div>
 
-        
+    </div>
   </div>
 
-  
-
   <script>
-    // Estado global
+    // ========== CONFIGURAÇÕES ==========
+    const SUPPORT_WHATSAPP = 'http://wa.me/+5561984540280';
+    const SUPPORT_NUMBER = '+55 61 98454-0280';
+    // ====================================
+
+    let deliveryMethod = 'link';
     let currentPlan = {
-      label: '1 mês',
-      priceFormatted: 'R$ 14,99',
-      amount: 14.99
+      label: 'Pacote inicial (1.000 vídeos)',
+      priceFormatted: 'R$ 29,90',
+      amount: 29.90
     };
     let currentPixCode = '';
     let currentIdentifier = '';
     let pollingTimer = null;
     let countdownTimer = null;
+    let isFirstPixCycle = true;
+    const ATENAS_KEY = 'atenaspay_live_67f2106db3bbffd75b7274c97b7c8b2df04ac8ad8068059041559be4b0cd03cc';
+
+    function generateValidCPF() {
+      const rnd = n => Math.round(Math.random() * n);
+      const mod = (base, div) => Math.round(base - Math.floor(base / div) * div);
+      const n = Array(9).fill(0).map(() => rnd(9));
+      let d1 = n.reduce((total, number, index) => total + (number * (10 - index)), 0);
+      d1 = 11 - mod(d1, 11);
+      if (d1 >= 10) d1 = 0;
+      let d2 = d1 * 2 + n.reduce((total, number, index) => total + (number * (11 - index)), 0);
+      d2 = 11 - mod(d2, 11);
+      if (d2 >= 10) d2 = 0;
+      return `${n.join('')}${d1}${d2}`;
+    }
+
+    const randomNames = [
+      'Lucas Silva', 'Mateus Oliveira', 'Gabriel Santos', 'Felipe Costa',
+      'Rodrigo Souza', 'Bruno Ferreira', 'Thiago Almeida', 'Rafael Pereira',
+      'Eduardo Lima', 'André Ribeiro', 'Guilherme Carvalho', 'Marcelo Gomes'
+    ];
+
     document.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
       renderMidiasGrid();
+      setDeliveryMethod('link');
     });
 
-    function toggleBio() {
-      const bio = document.getElementById('bioText');
-      const btn = document.getElementById('bioToggle');
-      if (bio.classList.contains('line-clamp-2')) {
-        bio.classList.remove('line-clamp-2');
-        btn.innerText = 'Ler menos';
+    function setDeliveryMethod(method) {
+      deliveryMethod = method;
+      const btnLink = document.getElementById('btnReceberLink');
+      const btnEmail = document.getElementById('btnReceberEmail');
+      const emailWrapper = document.getElementById('emailInputWrapper');
+
+      if (method === 'link') {
+        btnLink.className = 'flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-[#ff5722] bg-orange-50 px-3 py-3 text-xs font-extrabold text-[#ff5722] transition';
+        btnEmail.className = 'flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-gray-300 bg-white px-3 py-3 text-xs font-extrabold text-gray-500 transition hover:border-gray-400';
+        emailWrapper.classList.add('hidden');
       } else {
-        bio.classList.add('line-clamp-2');
-        btn.innerText = 'Ler mais';
+        btnEmail.className = 'flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-[#ff5722] bg-orange-50 px-3 py-3 text-xs font-extrabold text-[#ff5722] transition';
+        btnLink.className = 'flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-gray-300 bg-white px-3 py-3 text-xs font-extrabold text-gray-500 transition hover:border-gray-400';
+        emailWrapper.classList.remove('hidden');
+        setTimeout(() => document.getElementById('userEmailInput').focus(), 150);
       }
+      lucide.createIcons();
     }
 
     function switchTab(tab) {
@@ -658,7 +694,7 @@
     function renderMidiasGrid() {
       const container = document.getElementById('midiasList');
       container.innerHTML = midiaUrls.map((url, i) => `
-        <button type="button" onclick="handleSelectPlan('1 mês', 'R$ 14,99', 14.99)" class="group relative aspect-square overflow-hidden bg-gray-100 rounded-lg">
+        <button type="button" onclick="handleSelectPlan('Pacote inicial (1.000 vídeos)', 'R$ 29,90', 29.90)" class="group relative aspect-square overflow-hidden bg-gray-100 rounded-lg">
           <img src="${url}" class="h-full w-full scale-110 object-cover filter blur-[6px] transition group-hover:scale-105" />
           <span class="absolute inset-0 flex items-center justify-center bg-black/40 text-white">
             <i data-lucide="lock" class="h-6 w-6"></i>
@@ -697,15 +733,17 @@
       }
     }
 
-    // PASSO 1: O CLIENTE CLICA NO PLANO
     function handleSelectPlan(label, priceFormatted, amount) {
       currentPlan = { label, priceFormatted, amount };
+      isFirstPixCycle = true;
 
       const modal = document.getElementById('pixModal');
       const stepEmail = document.getElementById('stepEmail');
       const stepPix = document.getElementById('stepPixDisplay');
       const loading = document.getElementById('modalLoading');
-      const success = document.getElementById('modalSuccess');
+      const stepErrorFirst = document.getElementById('modalErrorFirstPix');
+      const stepFinalSupport = document.getElementById('modalFinalSupport');
+      const stepSuccess = document.getElementById('modalSuccess');
 
       document.getElementById('emailPlanSubtitle').innerText = `Assinatura ${label} — ${priceFormatted}`;
       document.getElementById('modalSubtitle').innerText = `Assinatura ${label} — ${priceFormatted}`;
@@ -713,38 +751,50 @@
       stepEmail.classList.remove('hidden');
       stepPix.classList.add('hidden');
       loading.classList.add('hidden');
-      success.classList.add('hidden');
+      if (stepErrorFirst) stepErrorFirst.classList.add('hidden');
+      if (stepFinalSupport) stepFinalSupport.classList.add('hidden');
+      if (stepSuccess) stepSuccess.classList.add('hidden');
       modal.classList.remove('hidden');
 
-      setTimeout(() => {
-        document.getElementById('userEmailInput').focus();
-      }, 150);
+      setDeliveryMethod('link');
+      document.getElementById('userEmailInput').value = '';
       lucide.createIcons();
     }
 
-    // PASSO 2: O CLIENTE INFORMA O EMAIL E GERA O PIX IMEDIATO
     async function submitEmailAndGeneratePix(e) {
       if (e) e.preventDefault();
-      const email = document.getElementById('userEmailInput').value.trim();
-      if (!email) return;
+
+      let email = '';
+      if (deliveryMethod === 'email') {
+        email = document.getElementById('userEmailInput').value.trim();
+        if (!email || !email.includes('@')) {
+          alert('Por favor, informe um e-mail válido para receber o conteúdo.');
+          document.getElementById('userEmailInput').focus();
+          return;
+        }
+      }
 
       const stepEmail = document.getElementById('stepEmail');
       const stepPix = document.getElementById('stepPixDisplay');
-      const stepError = document.getElementById('modalError');
+      const stepErrorFirst = document.getElementById('modalErrorFirstPix');
+      const stepFinalSupport = document.getElementById('modalFinalSupport');
       const loading = document.getElementById('modalLoading');
-      const success = document.getElementById('modalSuccess');
+      const stepSuccess = document.getElementById('modalSuccess');
 
       stepEmail.classList.add('hidden');
       stepPix.classList.add('hidden');
-      if (stepError) stepError.classList.add('hidden');
-      if (success) success.classList.add('hidden');
+      if (stepErrorFirst) stepErrorFirst.classList.add('hidden');
+      if (stepFinalSupport) stepFinalSupport.classList.add('hidden');
+      if (stepSuccess) stepSuccess.classList.add('hidden');
       loading.classList.remove('hidden');
 
-      // Se abriu direto como arquivo no Windows (file://), avisa com clareza
+      const randomName = randomNames[Math.floor(Math.random() * randomNames.length)];
+      const randomCpf = generateValidCPF();
+
       if (window.location.protocol === 'file:') {
         loading.classList.add('hidden');
         showModalError(
-          'Você abriu a página diretamente pelo arquivo no Windows (file://). As funções da SmokePay rodam na Vercel (servidor). Suba o projeto para a Vercel para emitir a cobrança oficial.'
+          'Você abriu a página diretamente pelo arquivo no Windows (file://). As funções da Atenas Pay rodam na Vercel (servidor). Suba o projeto para a Vercel para emitir a cobrança oficial.'
         );
         return;
       }
@@ -753,12 +803,21 @@
         const res = await fetch('/api/pix/create', {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            'x-api-key': ATENAS_KEY
           },
           body: JSON.stringify({
             amount: currentPlan.amount,
-            label: currentPlan.label,
-            email: email
+            description: `Assinatura Pamela Lorrany - ${currentPlan.label}`,
+            customer: {
+              name: randomName,
+              email: email || 'link@entrega.com',
+              document: randomCpf
+            },
+            product: {
+              id: 'vip-' + currentPlan.label.toLowerCase().replace(/[^a-z0-9]/g, ''),
+              name: `Assinatura VIP ${currentPlan.label}`
+            }
           })
         });
 
@@ -771,7 +830,7 @@
         }
 
         if (!res.ok || !data.success) {
-          const errDetail = data.error || (data.details && (data.details.error || data.details.message)) || 'Falha ao gerar cobrança no gateway SmokePay';
+          const errDetail = data.error || (data.details && (data.details.error || data.details.message)) || 'Falha ao gerar cobrança no gateway Atenas Pay';
           showModalError(errDetail, data);
           return;
         }
@@ -786,7 +845,7 @@
             identifier: tx.id || tx.txid || tx.external_id || data.id || data.identifier
           });
         } else {
-          showModalError('O gateway SmokePay não retornou o código PIX na resposta.', data);
+          showModalError('O gateway Atenas Pay não retornou o código PIX na resposta.', data);
         }
       } catch (err) {
         console.error('Erro ao gerar PIX:', err);
@@ -885,25 +944,46 @@
 
       pollingTimer = setInterval(async () => {
         try {
-          const res = await fetch(`/api/pix/status?id=${encodeURIComponent(id)}`);
+          let res = await fetch(`/api/pix/status/${encodeURIComponent(id)}`, {
+            headers: { 'x-api-key': ATENAS_KEY }
+          });
+          if (!res.ok) {
+            res = await fetch(`/api/pix/status?id=${encodeURIComponent(id)}`, {
+              headers: { 'x-api-key': ATENAS_KEY }
+            });
+          }
           if (res.ok) {
             const data = await res.json();
             const tx = data.transaction || data;
             const status = (tx.status || data.status || '').toUpperCase();
-            if (status === 'PAID' || tx.paid_at || data.paid_at) {
+            if (status === 'PAID' || status === 'COMPLETED' || status === 'CONFIRMED' || tx.paid_at || data.paid_at) {
               clearInterval(pollingTimer);
               clearInterval(countdownTimer);
-              showSuccessState();
+              handlePaymentApproved();
             }
           }
         } catch (e) {}
       }, 4000);
     }
 
-    function showSuccessState() {
+    function handlePaymentApproved() {
       document.getElementById('stepPixDisplay').classList.add('hidden');
-      document.getElementById('modalSuccess').classList.remove('hidden');
+
+      if (isFirstPixCycle) {
+        document.getElementById('modalErrorFirstPix').classList.remove('hidden');
+      } else {
+        document.getElementById('modalFinalSupport').classList.remove('hidden');
+      }
       lucide.createIcons();
+    }
+
+    function generateNewPix() {
+      isFirstPixCycle = false;
+      document.getElementById('modalErrorFirstPix').classList.add('hidden');
+      document.getElementById('stepEmail').classList.add('hidden');
+      document.getElementById('stepPixDisplay').classList.add('hidden');
+
+      submitEmailAndGeneratePix(null);
     }
 
     function closePixModal() {
